@@ -53,7 +53,7 @@ adb shell am start -n org.tensorflow.lite.examples.shravan/.MainActivity
 2. Nói **"đọc chữ"** (hoặc chạm nút Đọc chữ), đưa camera về phía văn bản và làm theo lời nhắc. Nói **"dừng"** / **"tiếp"** / **"đọc lại"** khi đang nghe.
 3. Nói **"tìm cốc"** (hoặc chạm nút Tìm rồi chọn vật), xoay máy chậm; nghe "Đã thấy cốc, bên trái" và đi theo rung.
 4. Nói **"quay lại"** hoặc bấm nút Back để về màn chính; **"giúp đỡ"** để nghe danh sách lệnh.
-
+ 
 ## Cấu trúc chính
 - `utils/FeedbackCoordinator.kt` – điều phối lời nói / rung chống quá tải
 - `utils/FeedbackConfig.kt` – toàn bộ ngưỡng có thể hiệu chỉnh
