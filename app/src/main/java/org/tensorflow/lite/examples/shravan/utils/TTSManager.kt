@@ -44,13 +44,23 @@ class TTSManager(private val context: Context) : TextToSpeech.OnInitListener {
     private var hasAudioFocus = false
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
         when (change) {
-            // Cuộc gọi, app khác giành loa: dừng lời đang đọc (người dùng nói "tiếp" để đọc lại).
-            AudioManager.AUDIOFOCUS_LOSS,
-            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+            // App khác giành hẳn loa (vd mở nhạc): dừng lời đang đọc.
+            AudioManager.AUDIOFOCUS_LOSS -> {
                 hasAudioFocus = false
                 interrupt("audio_focus_loss")
             }
+            // Mất tạm thời: chính SpeechRecognizer của app (nghe lệnh liên tục) cũng gây ra loại này,
+            // nên chỉ dừng khi đúng là có cuộc gọi; "tiếp" để đọc lại.
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                hasAudioFocus = false
+                if (isCallActive()) interrupt("call")
+            }
         }
+    }
+
+    private fun isCallActive(): Boolean = when (audioManager.mode) {
+        AudioManager.MODE_RINGTONE, AudioManager.MODE_IN_CALL, AudioManager.MODE_IN_COMMUNICATION -> true
+        else -> false
     }
     private val focusRequest: AudioFocusRequest? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
