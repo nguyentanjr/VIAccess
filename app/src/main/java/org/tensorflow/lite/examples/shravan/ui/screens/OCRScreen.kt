@@ -284,6 +284,7 @@ fun OCRScreen(
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .navigationBarsPadding()
                         .padding(bottom = 88.dp)
                         .background(Color.Black.copy(alpha = 0.75f))
                         .padding(16.dp)
